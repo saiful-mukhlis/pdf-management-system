@@ -1,0 +1,327 @@
+{
+  "info": {
+    "_postman_id": "02186123-8e21-4f1d-aa32-254edd2937e8",
+    "name": "PDF Management API",
+    "description": "REST API untuk manajemen file PDF - Generate, Upload, List, Delete",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "219836"
+  },
+  "item": [
+    {
+      "name": "1. Generate PDF Report",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Laporan Kunjungan Pasien\",\n  \"institution_name\": \"RS Sehat Terus\",\n  \"address\": \"Jl. Kesehatan No. 123, Malang\",\n  \"phone\": \"(0341) 123-4567\",\n  \"logo_url\": \"https://placehold.co/200x50/png\",\n  \"content\": \"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut ut sollicitudin ex. Phasellus non tellus eget enim vestibulum rutrum. Sed nec libero at arcu vulputate viverra eu at velit. Nulla ac turpis semper, sagittis ex id, auctor leo. Suspendisse eget rhoncus sapien, sit amet suscipit odio. Sed et nisi at nunc tempor ullamcorper sed sed est. Aliquam erat volutpat. Nullam consequat ex vitae nunc sollicitudin, non ultricies urna semper. Phasellus ultrices velit gravida nibh facilisis auctor.\"\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/api/pdf/generate",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "pdf",
+            "generate"
+          ]
+        },
+        "description": "Generate PDF report from JSON data with custom header, content, and footer"
+      },
+      "response": []
+    },
+    {
+      "name": "2. Upload PDF File",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "description": "Select a PDF file to upload (max 10MB)",
+              "value": null
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/pdf/upload",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "pdf",
+            "upload"
+          ]
+        },
+        "description": "Upload a PDF file with validation (extension & MIME type check)"
+      },
+      "response": []
+    },
+    {
+      "name": "3. List All PDFs",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/pdf/list",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "pdf",
+            "list"
+          ]
+        },
+        "description": "Get all PDF files with default pagination (page=1, limit=10)"
+      },
+      "response": []
+    },
+    {
+      "name": "4. List PDFs with Pagination",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/pdf/list?page=1&limit=5",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "pdf",
+            "list"
+          ],
+          "query": [
+            {
+              "key": "page",
+              "value": "1",
+              "description": "Page number (starts from 1)"
+            },
+            {
+              "key": "limit",
+              "value": "5",
+              "description": "Items per page"
+            }
+          ]
+        },
+        "description": "Get PDF files with custom pagination"
+      },
+      "response": []
+    },
+    {
+      "name": "5. List PDFs by Status - CREATED",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/pdf/list?status=CREATED",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "pdf",
+            "list"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "CREATED",
+              "description": "Filter by status: CREATED (generated PDFs)"
+            }
+          ]
+        },
+        "description": "Get only generated PDF files (status = CREATED)"
+      },
+      "response": []
+    },
+    {
+      "name": "6. List PDFs by Status - UPLOADED",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/pdf/list?status=UPLOADED",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "pdf",
+            "list"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "UPLOADED",
+              "description": "Filter by status: UPLOADED (user uploaded PDFs)"
+            }
+          ]
+        },
+        "description": "Get only uploaded PDF files (status = UPLOADED)"
+      },
+      "response": []
+    },
+    {
+      "name": "7. List PDFs by Status - DELETED",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/pdf/list?status=DELETED",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "pdf",
+            "list"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "DELETED",
+              "description": "Filter by status: DELETED (soft deleted PDFs)"
+            }
+          ]
+        },
+        "description": "Get only deleted PDF files (status = DELETED)"
+      },
+      "response": []
+    },
+    {
+      "name": "8. Delete PDF by ID",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/pdf/1",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "pdf",
+            "1"
+          ]
+        },
+        "description": "Soft delete a PDF file by ID (change 1 to actual ID). File physically remains on server."
+      },
+      "response": []
+    },
+    {
+      "name": "9. Error - Upload Invalid File Type",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "formdata",
+          "formdata": [
+            {
+              "key": "file",
+              "type": "file",
+              "description": "Try uploading a non-PDF file (e.g., .txt, .jpg) - should fail",
+              "value": null
+            }
+          ]
+        },
+        "url": {
+          "raw": "{{base_url}}/api/pdf/upload",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "pdf",
+            "upload"
+          ]
+        },
+        "description": "Test error handling: Upload non-PDF file. Expected error: INVALID_FILE_TYPE"
+      },
+      "response": []
+    },
+    {
+      "name": "10. Error - Delete Non-existent PDF",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/pdf/99999",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "pdf",
+            "99999"
+          ]
+        },
+        "description": "Test error handling: Delete non-existent ID. Expected error: FILE_NOT_FOUND"
+      },
+      "response": []
+    },
+    {
+      "name": "11. Error - Invalid Status Filter",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/pdf/list?status=INVALID",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "api",
+            "pdf",
+            "list"
+          ],
+          "query": [
+            {
+              "key": "status",
+              "value": "INVALID",
+              "description": "Invalid status value - should fail"
+            }
+          ]
+        },
+        "description": "Test error handling: Invalid status filter. Expected error: INVALID_REQUEST"
+      },
+      "response": []
+    },
+    {
+      "name": "12. Root Endpoint (API Info)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            ""
+          ]
+        },
+        "description": "Get API information and available endpoints (HTML page)"
+      },
+      "response": []
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080",
+      "type": "string"
+    }
+  ]
+}
